@@ -13,6 +13,7 @@ final class OmerUITests: XCTestCase {
     }
 
     private func shot(_ name: String) {
+        Thread.sleep(forTimeInterval: 1) // שהמעבר בין מסכים יסתיים לפני הצילום
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = name
         a.lifetime = .keepAlways
@@ -121,7 +122,8 @@ final class OmerUITests: XCTestCase {
         let city = app.buttons.matching(NSPredicate(format: "label CONTAINS 'חיפה'")).firstMatch
         XCTAssertTrue(city.waitForExistence(timeout: 10))
         city.tap()
-        XCTAssertTrue(has("חיפה"))
+        // בשורת הבחירה העיר שנבחרה יושבת ב-value ולא ב-label
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "value CONTAINS 'חיפה'")).firstMatch.waitForExistence(timeout: 10))
         app.buttons["סגור"].tap()
         XCTAssertTrue(has("יום 18 לעומר"))
     }
